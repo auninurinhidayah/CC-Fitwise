@@ -46,16 +46,4 @@
   "rainSafe" : false,
   "imageUrl" : null,
   "tags" : [ "Formal", "Smart Casual" ]
-}, {
-  "id" : "ITM-106",
-  "name" : "Black Leather Formal Shoes",
-  "category" : "Footwear",
-  "color" : "Black",
-  "fabric" : "Leather",
-  "formality" : 0.9,
-  "warmth" : 0.45,
-  "coverage" : "Standard",
-  "rainSafe" : true,
-  "imageUrl" : null,
-  "tags" : [ "Formal", "Business Casual" ]
 } ]
