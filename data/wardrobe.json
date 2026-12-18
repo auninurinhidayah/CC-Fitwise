@@ -11,18 +11,6 @@
   "imageUrl" : null,
   "tags" : [ "Formal", "Business Casual", "Smart Casual" ]
 }, {
-  "id" : "ITM-102",
-  "name" : "Navy Tailored Blazer",
-  "category" : "Outerwear",
-  "color" : "Navy",
-  "fabric" : "Wool",
-  "formality" : 0.9,
-  "warmth" : 0.75,
-  "coverage" : "Modest (Full)",
-  "rainSafe" : false,
-  "imageUrl" : null,
-  "tags" : [ "Formal", "Business Casual" ]
-}, {
   "id" : "ITM-104",
   "name" : "Grey Chino Trousers",
   "category" : "Bottom",
@@ -46,4 +34,28 @@
   "rainSafe" : false,
   "imageUrl" : null,
   "tags" : [ "Formal", "Smart Casual" ]
+}, {
+  "id" : "ITM-102",
+  "name" : "Navy Tailored Blazer",
+  "category" : "Top",
+  "color" : "Yellow",
+  "fabric" : "Wool",
+  "formality" : 0.8,
+  "warmth" : 0.35,
+  "coverage" : "Modest (Full)",
+  "rainSafe" : false,
+  "imageUrl" : "",
+  "tags" : [ "Formal", "Business Casual" ]
+}, {
+  "id" : "ITM-6186FC",
+  "name" : "baju sekolah",
+  "category" : "Full Outfit",
+  "color" : "Multi",
+  "fabric" : "Polyester",
+  "formality" : 1.0,
+  "warmth" : 0.65,
+  "coverage" : "Modest (Full)",
+  "rainSafe" : false,
+  "imageUrl" : "https://share.google/6P73rRO3QMXRF1XJS",
+  "tags" : [ "Formal" ]
 } ]
