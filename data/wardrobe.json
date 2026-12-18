@@ -8,6 +8,7 @@
   "warmth" : 0.35,
   "coverage" : "Modest (Full)",
   "rainSafe" : true,
+  "imageUrl" : null,
   "tags" : [ "Formal", "Business Casual", "Smart Casual" ]
 }, {
   "id" : "ITM-102",
@@ -19,18 +20,8 @@
   "warmth" : 0.75,
   "coverage" : "Modest (Full)",
   "rainSafe" : false,
+  "imageUrl" : null,
   "tags" : [ "Formal", "Business Casual" ]
-}, {
-  "id" : "ITM-103",
-  "name" : "Plain Black T-Shirt",
-  "category" : "Top",
-  "color" : "Black",
-  "fabric" : "Cotton",
-  "formality" : 0.2,
-  "warmth" : 0.25,
-  "coverage" : "Standard",
-  "rainSafe" : true,
-  "tags" : [ "Casual" ]
 }, {
   "id" : "ITM-104",
   "name" : "Grey Chino Trousers",
@@ -41,6 +32,7 @@
   "warmth" : 0.4,
   "coverage" : "Modest (Full)",
   "rainSafe" : true,
+  "imageUrl" : null,
   "tags" : [ "Business Casual", "Smart Casual" ]
 }, {
   "id" : "ITM-105",
@@ -52,6 +44,7 @@
   "warmth" : 0.4,
   "coverage" : "Standard",
   "rainSafe" : false,
+  "imageUrl" : null,
   "tags" : [ "Formal", "Smart Casual" ]
 }, {
   "id" : "ITM-106",
@@ -63,5 +56,6 @@
   "warmth" : 0.45,
   "coverage" : "Standard",
   "rainSafe" : true,
+  "imageUrl" : null,
   "tags" : [ "Formal", "Business Casual" ]
 } ]
