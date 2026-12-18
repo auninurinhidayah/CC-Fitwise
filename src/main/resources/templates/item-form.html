@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(${isEdit} ? 'Edit Item' : 'Add Item', ~{::content})}">
+<body>
+<div th:fragment="content">
+    <div class="card form-card">
+        <h2 style="margin-bottom: 0.5rem; font-weight: 800; color: #1e1b4b;" 
+            th:text="${isEdit} ? '✏️ Edit Clothing Item' : '✨ Add New Clothing Item'">Item Form</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">Fill in the attributes for Fitwise's reasoning and fuzzy logic engine.</p>
+
+        <form th:action="@{/wardrobe/save}" th:object="${item}" method="post">
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="form-group">
+                <label for="name">Item Name</label>
+                <input type="text" id="name" th:field="*{name}" class="form-control" placeholder="e.g., White Cotton Button-Down" required/>
+            </div>
+
+            <div class="form-group">
+                <label for="imageUrl">Item Image URL</label>
+                <input type="url" id="imageUrl" th:field="*{imageUrl}" class="form-control" 
+                       placeholder="https://images.unsplash.com/... or leave blank for category default"/>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" th:field="*{category}" class="form-control" required>
+                        <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="color">Color</label>
+                    <select id="color" th:field="*{color}" class="form-control" required>
+                        <option th:each="c : ${colors}" th:value="${c}" th:text="${c}"></option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fabric">Fabric</label>
+                    <select id="fabric" th:field="*{fabric}" class="form-control" required>
+                        <option th:each="f : ${fabrics}" th:value="${f}" th:text="${f}"></option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="coverage">Coverage / Modesty</label>
+                    <select id="coverage" th:field="*{coverage}" class="form-control" required>
+                        <option th:each="cov : ${coverageLevels}" th:value="${cov}" th:text="${cov}"></option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="formality">Formality: <span id="formalityVal" style="color: var(--primary); font-weight: 700;" th:text="*{formality}">0.5</span></label>
+                    <input type="range" id="formality" th:field="*{formality}" min="0" max="1" step="0.05"
+                           oninput="document.getElementById('formalityVal').innerText = this.value" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label for="warmth">Warmth: <span id="warmthVal" style="color: #ea580c; font-weight: 700;" th:text="*{warmth}">0.5</span></label>
+                    <input type="range" id="warmth" th:field="*{warmth}" min="0" max="1" step="0.05"
+                           oninput="document.getElementById('warmthVal').innerText = this.value" class="form-control"/>
+                </div>
+            </div>
+
+            <div class="form-group" style="background: #f8fafc; padding: 0.75rem; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 1rem;">
+                <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer;">
+                    <input type="checkbox" th:field="*{rainSafe}"/>
+                    <span>☔ Safe to wear in rainy weather (waterproof or quick-dry)</span>
+                </label>
+            </div>
+
+            <div class="form-group" style="margin-top: 1.25rem;">
+                <label>Occasion Tags (Select all that apply)</label>
+                <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+                    <label th:each="tag : ${occasionTags}" style="font-weight:normal; background: #f1f5f9; padding: 0.4rem 0.8rem; border-radius: 99px; cursor: pointer; display: flex; align-items: center; gap: 6px; border: 1px solid #cbd5e1;">
+                        <input type="checkbox" th:field="*{tags}" th:value="${tag}"/>
+                        <span th:text="${tag}">Tag</span>
+                    </label>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:0.75rem; margin-top: 2rem; border-top: 1px solid #e2e8f0; padding-top: 1.25rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center;">Save to Closet</button>
+                <a th:href="@{/wardrobe}" class="btn btn-secondary" style="flex: 1; justify-content: center;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

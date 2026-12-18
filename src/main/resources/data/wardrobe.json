@@ -1,0 +1,80 @@
+[
+  {
+    "id": "ITM-101",
+    "name": "White Cotton Button-Down Shirt",
+    "category": "Top",
+    "color": "White",
+    "fabric": "Cotton",
+    "formality": 0.75,
+    "warmth": 0.35,
+    "coverage": "Modest (Full)",
+    "rainSafe": true,
+    "imageUrl": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&auto=format&fit=crop&q=80",
+    "tags": ["Formal", "Business Casual", "Smart Casual"]
+  },
+  {
+    "id": "ITM-102",
+    "name": "Navy Tailored Blazer",
+    "category": "Outerwear",
+    "color": "Navy",
+    "fabric": "Wool",
+    "formality": 0.90,
+    "warmth": 0.75,
+    "coverage": "Modest (Full)",
+    "rainSafe": false,
+    "imageUrl": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&auto=format&fit=crop&q=80",
+    "tags": ["Formal", "Business Casual"]
+  },
+  {
+    "id": "ITM-103",
+    "name": "Plain Black T-Shirt",
+    "category": "Top",
+    "color": "Black",
+    "fabric": "Cotton",
+    "formality": 0.20,
+    "warmth": 0.25,
+    "coverage": "Standard",
+    "rainSafe": true,
+    "imageUrl": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500&auto=format&fit=crop&q=80",
+    "tags": ["Casual"]
+  },
+  {
+    "id": "ITM-104",
+    "name": "Grey Chino Trousers",
+    "category": "Bottom",
+    "color": "Grey",
+    "fabric": "Cotton",
+    "formality": 0.65,
+    "warmth": 0.40,
+    "coverage": "Modest (Full)",
+    "rainSafe": true,
+    "imageUrl": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&auto=format&fit=crop&q=80",
+    "tags": ["Business Casual", "Smart Casual"]
+  },
+  {
+    "id": "ITM-105",
+    "name": "Tan Leather Loafers",
+    "category": "Footwear",
+    "color": "Brown",
+    "fabric": "Leather",
+    "formality": 0.75,
+    "warmth": 0.40,
+    "coverage": "Standard",
+    "rainSafe": true,
+    "imageUrl": "https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=500&auto=format&fit=crop&q=80",
+    "tags": ["Smart Casual", "Formal"]
+  },
+  {
+    "id": "ITM-106",
+    "name": "Batik Pattern Kebaya Top",
+    "category": "Top",
+    "color": "Multi",
+    "fabric": "Silk",
+    "formality": 0.85,
+    "warmth": 0.30,
+    "coverage": "Modest (Full)",
+    "rainSafe": true,
+    "imageUrl": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500&auto=format&fit=crop&q=80",
+    "tags": ["Traditional / Festive", "Formal"]
+  }
+]

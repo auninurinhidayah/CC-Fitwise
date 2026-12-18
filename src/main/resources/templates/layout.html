@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' | Fitwise'">Fitwise</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <a th:href="@{/wardrobe}" class="brand">
+            <span class="brand-dot"></span>Fitwise
+        </a>
+        <ul class="nav-links">
+            <li><a th:href="@{/wardrobe}" th:classappend="${activePage == 'wardrobe'} ? 'active'">My Wardrobe</a></li>
+            <li><a th:href="@{/plan}" th:classappend="${activePage == 'plan'} ? 'active'">Plan Outfit</a></li>
+            <li><a th:href="@{/results}" th:classappend="${activePage == 'results'} ? 'active'">Results</a></li>
+            <li><a th:href="@{/stylist}" th:classappend="${activePage == 'stylist'} ? 'active'">AI Stylist</a></li>
+            <li><a th:href="@{/evaluation}" th:classappend="${activePage == 'evaluation'} ? 'active'">Evaluation</a></li>
+        </ul>
+    </nav>
+
+    <main class="container" th:replace="${content}">
+        <!-- Page content injected here -->
+    </main>
+</body>
+</html>
