@@ -1,0 +1,172 @@
+[
+  {
+    "id": "HR-01",
+    "name": "Valid outfit combination",
+    "description": "An outfit must contain either a Top and Bottom or a Full Outfit, together with Footwear. Outerwear is optional.",
+    "type": "HARD",
+    "condition": "outfit_has_valid_category_combination",
+    "parameters": {
+      "requiredCategoryGroups": [
+        ["Top", "Bottom"],
+        ["Full Outfit"]
+      ],
+      "requiredCategories": ["Footwear"],
+      "optionalCategories": ["Outerwear"]
+    },
+    "weight": 0,
+    "explanation": "Choose a Top and Bottom or a Full Outfit, and include Footwear. Outerwear is optional.",
+    "enabled": true
+  },
+  {
+    "id": "HR-02",
+    "name": "Rain-safe footwear for rainy weather",
+    "description": "When the weather is Rainy, selected Footwear must be marked rain-safe.",
+    "type": "HARD",
+    "condition": "rainy_weather_requires_rain_safe_footwear",
+    "parameters": {
+      "weather": "Rainy",
+      "category": "Footwear",
+      "requiredAttribute": "rainSafe",
+      "requiredValue": true
+    },
+    "weight": 0,
+    "explanation": "For Rainy weather, choose Footwear whose rainSafe value is true.",
+    "enabled": true
+  },
+  {
+    "id": "HR-03",
+    "name": "Minimum formality for formal occasions",
+    "description": "For Formal occasions, each selected clothing item must meet the minimum formality threshold.",
+    "type": "HARD",
+    "condition": "formal_occasion_minimum_item_formality",
+    "parameters": {
+      "occasion": "Formal",
+      "attribute": "formality",
+      "minimumValue": 0.7,
+      "appliesToCategories": ["Top", "Bottom", "Outerwear", "Footwear", "Full Outfit"]
+    },
+    "weight": 0,
+    "explanation": "For Formal occasions, use items with a formality value of at least 0.7.",
+    "enabled": true
+  },
+  {
+    "id": "SR-01",
+    "name": "Occasion formality matching",
+    "description": "Reward outfits whose item formality is appropriate for the selected occasion.",
+    "type": "SOFT",
+    "condition": "occasion_formality_distance_match",
+    "parameters": {
+      "attribute": "formality",
+      "preferredRanges": {
+        "Formal": [0.75, 1.0],
+        "Business Casual": [0.55, 0.8],
+        "Smart Casual": [0.45, 0.75],
+        "Casual": [0.2, 0.55],
+        "Sportswear": [0.1, 0.5],
+        "Traditional / Festive": [0.6, 1.0]
+      },
+      "scoreMethod": "distance_from_preferred_range",
+      "minimumScore": 0.0,
+      "maximumScore": 1.0
+    },
+    "weight": 0.25,
+    "explanation": "Items closer to the formality range for the selected occasion receive a higher score; mismatches reduce the score but do not reject the outfit.",
+    "enabled": true
+  },
+  {
+    "id": "SR-02",
+    "name": "Weather warmth matching",
+    "description": "Reward clothing warmth that suits the selected weather.",
+    "type": "SOFT",
+    "condition": "weather_warmth_range_match",
+    "parameters": {
+      "attribute": "warmth",
+      "preferredRanges": {
+        "Hot & Humid": [0.0, 0.3],
+        "Mild": [0.25, 0.6],
+        "Cold / AC": [0.6, 1.0],
+        "Rainy": [0.3, 0.75]
+      },
+      "scoreMethod": "distance_from_preferred_range",
+      "minimumScore": 0.0,
+      "maximumScore": 1.0
+    },
+    "weight": 0.2,
+    "explanation": "Items with warmth suited to the selected weather receive a higher score; unsuitable warmth reduces the score without rejecting the outfit.",
+    "enabled": true
+  },
+  {
+    "id": "SR-03",
+    "name": "Colour coordination",
+    "description": "Reward outfits with compatible item colours.",
+    "type": "SOFT",
+    "condition": "outfit_colour_palette_coordination",
+    "parameters": {
+    "attribute": "color",
+    "neutralColors": ["Black", "White", "Grey", "Navy", "Beige", "Brown"],
+    "matchingCriteria": [
+    "neutral_with_any_color",
+    "same_color",
+    "compatible_color_pair"
+  ],
+  "compatibleColorPairs": [
+    ["Olive", "Maroon"],
+    ["Navy", "Yellow"],
+    ["Pastel Blue", "Brown"]
+  ],
+  "scoreMethod": "palette_compatibility",
+  "minimumScore": 0.0,
+  "maximumScore": 1.0
+},
+    "weight": 0.2,
+    "explanation": "Neutral, identical or compatible colours receive a higher coordination score.",
+    "enabled": true
+  },
+  {
+    "id": "SR-04",
+    "name": "Fabric suitability for weather",
+    "description": "Reward fabrics that are comfortable and practical for the selected weather.",
+    "type": "SOFT",
+    "condition": "weather_fabric_suitability_match",
+    "parameters": {
+      "attribute": "fabric",
+    "preferredFabrics": {
+    "Hot & Humid": ["Cotton", "Linen", "Chiffon"],
+    "Mild": ["Cotton", "Linen", "Denim", "Polyester"],
+    "Cold / AC": ["Wool", "Denim", "Leather"],
+    "Rainy": ["Polyester", "Synthetic"]
+    },
+      "scoreMethod": "preferred_fabric_match",
+      "minimumScore": 0.0,
+      "maximumScore": 1.0
+    },
+    "weight": 0.15,
+    "explanation": "Fabrics suited to the selected weather score higher; other fabrics reduce the score without automatically rejecting the outfit.",
+    "enabled": true
+  },
+  {
+    "id": "SR-05",
+    "name": "Occasion tag matching",
+    "description": "Reward clothing items tagged for the selected occasion.",
+    "type": "SOFT",
+    "condition": "item_tags_match_selected_occasion",
+    "parameters": {
+      "attribute": "tags",
+      "matchMode": "case_insensitive_exact",
+      "supportedOccasions": [
+        "Formal",
+        "Business Casual",
+        "Smart Casual",
+        "Casual",
+        "Sportswear",
+        "Traditional / Festive"
+      ],
+      "scoreMethod": "matching_item_tag_ratio",
+      "minimumScore": 0.0,
+      "maximumScore": 1.0
+    },
+    "weight": 0.2,
+    "explanation": "Items tagged with the selected occasion receive a higher score; missing or different occasion tags reduce the score but do not reject the outfit.",
+    "enabled": true
+  }
+]
