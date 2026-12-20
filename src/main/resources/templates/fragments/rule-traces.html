@@ -1,0 +1,56 @@
+<div th:fragment="ruleTraces(traces)"
+     th:if="${traces != null and !#lists.isEmpty(traces)}"
+     class="rule-traces"
+     aria-label="Rule match details">
+
+    <article th:each="trace : ${traces}"
+             th:with="score=${trace.matchScore}, traceType=${trace.ruleType.toString()}"
+             class="rule-trace">
+        <div class="rule-trace-heading">
+            <span class="badge" th:text="${trace.ruleId}">RULE-ID</span>
+            <span class="rule-trace-name" th:text="${trace.ruleName}">Rule name</span>
+        </div>
+
+        <div class="rule-trace-status">
+            <th:block th:if="${traceType == 'HARD'}">
+                <span class="badge"
+                      th:if="${score >= 1.0}"
+                      style="background-color: var(--batik-soft); color: var(--batik-deep); border-color: var(--batik-primary);">
+                    Passed
+                </span>
+                <span class="badge"
+                      th:unless="${score >= 1.0}"
+                      style="background-color: var(--terracotta-soft); color: var(--terracotta); border-color: var(--terracotta);">
+                    Not passed
+                </span>
+            </th:block>
+
+            <th:block th:if="${traceType == 'SOFT'}">
+                <span class="badge"
+                      th:if="${score >= 1.0}"
+                      th:text="|Full match · ${#numbers.formatPercent(score, 0, 0)}|"
+                      style="background-color: var(--batik-soft); color: var(--batik-deep); border-color: var(--batik-primary);">
+                    Full match
+                </span>
+                <span class="badge"
+                      th:if="${score > 0.0 and score < 1.0}"
+                      th:text="|Partial match · ${#numbers.formatPercent(score, 0, 0)}|"
+                      style="background-color: var(--gold-soft); color: var(--batik-deep); border-color: var(--gold);">
+                    Partial match
+                </span>
+                <span class="badge"
+                      th:if="${score <= 0.0}"
+                      th:text="|No match · ${#numbers.formatPercent(score, 0, 0)}|"
+                      style="background-color: var(--terracotta-soft); color: var(--terracotta); border-color: var(--terracotta);">
+                    No match
+                </span>
+            </th:block>
+        </div>
+
+        <details class="rule-trace-explanation"
+                 th:if="${trace.explanation != null and !#strings.isEmpty(trace.explanation)}">
+            <summary>Explanation</summary>
+            <p th:text="${trace.explanation}">Rule explanation</p>
+        </details>
+    </article>
+</div>

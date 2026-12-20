@@ -1,0 +1,49 @@
+<section class="planner-panel planner-context"
+         aria-labelledby="context-heading"
+         th:fragment="contextForm">
+    <h2 id="context-heading">Outfit Context</h2>
+
+    <form class="planner-form" th:action="@{/recommend}" method="post">
+        <fieldset class="planner-fieldset">
+            <legend>Choose an occasion</legend>
+
+            <div class="planner-options">
+                <th:block th:each="occasion : ${occasions}">
+                    <label class="planner-choice">
+                        <input class="planner-choice-input"
+                               type="radio"
+                               name="occasion"
+                               th:value="${occasion}"
+                               th:checked="${selectedOccasion == occasion}"
+                               required>
+                        <span class="planner-choice-label"
+                              th:text="${occasion}">Formal</span>
+                    </label>
+                </th:block>
+            </div>
+        </fieldset>
+
+        <fieldset class="planner-fieldset">
+            <legend>Choose the weather</legend>
+
+            <div class="planner-options">
+                <th:block th:each="weather : ${weatherOptions}">
+                    <label class="planner-choice">
+                        <input class="planner-choice-input"
+                               type="radio"
+                               name="weather"
+                               th:value="${weather}"
+                               th:checked="${selectedWeather == weather}"
+                               required>
+                        <span class="planner-choice-label"
+                              th:text="${weather}">Hot &amp; Humid</span>
+                    </label>
+                </th:block>
+            </div>
+        </fieldset>
+
+        <button class="btn btn-primary planner-submit" type="submit">
+            Find My Outfit
+        </button>
+    </form>
+</section>

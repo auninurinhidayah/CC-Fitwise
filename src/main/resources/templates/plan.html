@@ -1,0 +1,94 @@
+<th:block th:replace="~{layout :: layout('Plan Your Outfit', ~{::content})}">
+    <th:block th:fragment="content">
+        <link rel="stylesheet" th:href="@{/css/rules.css}">
+
+        <main class="container planner-page">
+
+            <header class="page-header">
+                <div>
+                    <h1>Plan Your Outfit</h1>
+                    <p class="page-subtitle">
+                        Select your occasion and weather to discover
+                        suitable outfits from your wardrobe.
+                    </p>
+                </div>
+            </header>
+
+           <section th:replace="~{fragments/fallback :: fallback}"></section>
+
+<section class="alert alert-success"
+         role="status"
+         th:if="${recommendationSubmitted == true
+                 and recommendations != null
+                 and !#lists.isEmpty(recommendations)}">
+
+    <h3>Suitable Outfits Found</h3>
+
+    <p th:text="|${acceptedCount} of ${generatedCount} generated outfits passed all mandatory hard rules.|"></p>
+
+    <p th:text="|${#lists.size(recommendations)} top recommendations are ready.|"></p>
+
+</section>
+
+            <div class="planner-layout">
+
+                <section th:replace="~{fragments/context-form :: contextForm}"></section>
+
+                <section class="planner-panel planner-rule-book"
+                         aria-labelledby="rule-book-heading">
+
+                    <h2 id="rule-book-heading">Rule Book</h2>
+
+                    <p class="planner-panel-intro">
+                        These enabled rules help determine which outfits suit your selections.
+                    </p>
+
+                    <section class="planner-rule-group"
+                             aria-labelledby="hard-rules-heading">
+
+                        <h3 id="hard-rules-heading">Hard Rules</h3>
+
+                        <article class="planner-rule"
+                                 th:each="rule : ${hardRules}"
+                                 th:if="${rule.enabled}">
+
+                            <div class="planner-rule-title">
+                                <span class="badge" th:text="${rule.id}">HR-01</span>
+                                <h4 th:text="${rule.name}">Rule name</h4>
+                            </div>
+
+                            <p th:text="${rule.description}">Rule description</p>
+
+                        </article>
+                    </section>
+
+                    <section class="planner-rule-group"
+                             aria-labelledby="soft-rules-heading">
+
+                        <h3 id="soft-rules-heading">Soft Rules</h3>
+
+                        <article class="planner-rule"
+                                 th:each="rule : ${softRules}"
+                                 th:if="${rule.enabled}">
+
+                            <div class="planner-rule-title">
+                                <span class="badge" th:text="${rule.id}">SR-01</span>
+
+                                <h4 th:text="${rule.name}">Rule name</h4>
+
+                                <span class="planner-rule-weight"
+                                      th:text="${#numbers.formatPercent(rule.weight, 0, 0)}">
+                                    20%
+                                </span>
+                            </div>
+
+                            <p th:text="${rule.description}">Rule description</p>
+
+                        </article>
+                    </section>
+
+                </section>
+            </div>
+        </main>
+    </th:block>
+</th:block>
