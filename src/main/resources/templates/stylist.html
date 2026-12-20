@@ -1,0 +1,26 @@
+<th:block th:replace="~{layout :: layout('AI Stylist', ~{::content})}">
+    <th:block th:fragment="content">
+        <link rel="stylesheet" th:href="@{/css/ai.css}">
+
+        <main class="container">
+            <header class="page-header">
+                <div>
+                    <h1>AI Stylist</h1>
+                    <p class="page-subtitle">
+                        Describe what you are looking for to get personalized outfit recommendations.
+                    </p>
+                </div>
+            </header>
+
+            <section th:replace="~{fragments/ai-prompt :: aiPrompt}"></section>
+
+            <section class="ai-results" aria-label="Stylist recommendations">
+                <!-- M3 outfit cards inject here; each card includes fragments/ai-explanation.html -->
+            </section>
+
+            <p>
+                <a th:href="@{/evaluation}" class="btn btn-secondary">Evaluation</a>
+            </p>
+        </main>
+    </th:block>
+</th:block>

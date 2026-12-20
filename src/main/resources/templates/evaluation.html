@@ -1,0 +1,74 @@
+<!-- Expected model attributes: comparisons, violationRates, feedbackLog -->
+<th:block th:replace="~{layout :: layout('Evaluation', ~{::content})}">
+    <th:block th:fragment="content">
+        <link rel="stylesheet" th:href="@{/css/ai.css}">
+
+        <main class="container">
+            <header class="page-header">
+                <div>
+                    <h1>Evaluation</h1>
+                    <p class="page-subtitle">
+                        Compare chatbot recommendations and review outfit feedback.
+                    </p>
+                </div>
+            </header>
+
+            <section aria-labelledby="comparison-heading">
+                <h2 id="comparison-heading">Chatbot Comparison</h2>
+
+                <article th:each="comparison : ${comparisons}">
+                    <h3 th:text="${comparison.scenario}">Scenario</h3>
+                    <p>
+                        <strong>Prompt:</strong>
+                        <span th:text="${comparison.prompt}">Prompt text</span>
+                    </p>
+
+                    <div class="chatbot-compare">
+                        <section>
+                            <h4>AI Stylist Response</h4>
+                            <p th:text="${comparison.aiResponse}">AI Stylist response</p>
+                        </section>
+                        <section>
+                            <h4>Baseline Chatbot Response</h4>
+                            <p th:text="${comparison.baselineResponse}">Baseline response</p>
+                        </section>
+                    </div>
+                </article>
+            </section>
+
+            <section aria-labelledby="violations-heading">
+                <h2 id="violations-heading">Violation-Rate Results</h2>
+
+                <table class="violation-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Scenario</th>
+                            <th scope="col">AI Violations</th>
+                            <th scope="col">Baseline Violations</th>
+                            <th scope="col">Delta</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="rate : ${violationRates}">
+                            <td th:text="${rate.scenario}">Scenario</td>
+                            <td th:text="${rate.aiViolations}">0</td>
+                            <td th:text="${rate.baselineViolations}">0</td>
+                            <td th:text="${rate.delta}">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section aria-labelledby="feedback-heading">
+                <h2 id="feedback-heading">Feedback Log</h2>
+                <th:block th:each="fb : ${feedbackLog}">
+                    <div th:replace="~{fragments/feedback :: feedbackRow(${fb})}"></div>
+                </th:block>
+            </section>
+
+            <p>
+                <a th:href="@{/stylist}" class="btn btn-secondary">Back to AI Stylist</a>
+            </p>
+        </main>
+    </th:block>
+</th:block>
