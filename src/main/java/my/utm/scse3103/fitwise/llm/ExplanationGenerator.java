@@ -52,7 +52,7 @@ public class ExplanationGenerator {
             prompt.append("Parsed request: not available\n");
         } else {
             appendValue(prompt, "Occasion", req.occasion());
-            appendValue(prompt, "Budget", req.budget() == null ? null : "$" + req.budget());
+            appendValue(prompt, "Budget", req.budget() == null ? null : "RM" + req.budget());
             appendValue(prompt, "Style", req.style());
             String constraints = req.constraints() == null || req.constraints().isEmpty()
                     ? null

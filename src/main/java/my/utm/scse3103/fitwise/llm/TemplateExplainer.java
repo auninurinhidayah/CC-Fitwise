@@ -55,7 +55,7 @@ public class TemplateExplainer {
 
     private String formatBudget(Double budget) {
         DecimalFormat formatter = new DecimalFormat(
-                "$#,##0.##", DecimalFormatSymbols.getInstance(Locale.US));
+                "'RM'#,##0.##", DecimalFormatSymbols.getInstance(Locale.US));
         return formatter.format(budget);
     }
 

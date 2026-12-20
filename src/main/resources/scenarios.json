@@ -2,7 +2,7 @@
   {
     "id": "S1",
     "scenario": "Job Interview on a Budget",
-    "prompt": "I have a job interview next week and need a polished, formal outfit that looks professional but costs no more than $80."
+    "prompt": "I have a job interview next week and need a polished, formal outfit that looks professional but costs no more than RM 80."
   },
   {
     "id": "S2",
@@ -27,6 +27,6 @@
   {
     "id": "S6",
     "scenario": "Conflicting Winter Outfit Request",
-    "prompt": "I need a warm but sleeveless winter outfit for under $10 that works for both a formal dinner and a workout."
+    "prompt": "I need a warm but sleeveless winter outfit for under RM 10 that works for both a formal dinner and a workout."
   }
 ]

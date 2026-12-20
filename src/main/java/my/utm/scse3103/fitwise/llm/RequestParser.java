@@ -36,10 +36,10 @@ public class RequestParser {
             "comfortable", "long sleeves", "full coverage", "no heels",
             "no denim", "avoid black", "no black", "modest", "warm");
     private static final Pattern CURRENCY_BUDGET =
-            Pattern.compile("\\$\\s*(\\d+(?:,\\d{3})*(?:\\.\\d+)?)");
+            Pattern.compile("(?i)(?:RM\\s*|\\$\\s*)(\\d+(?:,\\d{3})*(?:\\.\\d+)?)");
     private static final Pattern LIMIT_BUDGET = Pattern.compile(
             "(?i)\\b(?:under|below|less\\s+than|up\\s+to|maximum|max|budget(?:\\s+(?:of|is))?)"
-                    + "\\s+\\$?\\s*(\\d+(?:,\\d{3})*(?:\\.\\d+)?)\\b");
+                    + "\\s+(?:RM\\s*|\\$\\s*)?(\\d+(?:,\\d{3})*(?:\\.\\d+)?)\\b");
 
     private final LlmClient llmClient;
     private final ObjectMapper objectMapper = new ObjectMapper();
@@ -94,7 +94,8 @@ public class RequestParser {
         if (value.isNumber()) {
             budget = value.doubleValue();
         } else if (value.isTextual()) {
-            String text = value.asText().trim().replace("$", "").replace(",", "");
+            String text = value.asText().trim().replaceFirst("(?i)^RM\\s*", "")
+                    .replace("$", "").replace(",", "");
             if (text.isEmpty()) {
                 return null;
             }
