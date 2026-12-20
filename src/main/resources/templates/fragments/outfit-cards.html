@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="cards(outfits)" class="results-grid">
+    <div th:each="outfit : ${outfits}"
+         class="outfit-card"
+         th:classappend="${outfit.rank == 1} ? ' rank-1' : ''">
+
+        <span class="rank-badge" th:text="${outfit.rankLabel}">#1 Top Pick</span>
+        <h3 th:text="${outfit.title}" style="margin: 0;">Outfit Title</h3>
+
+        <ul class="outfit-items">
+            <li th:each="item : ${outfit.items}" th:text="${item}">Item</li>
+        </ul>
+
+        <div class="score-section">
+            <div class="score-row">
+                <div class="score-label">
+                    <strong>Overall Score</strong>
+                    <strong th:text="${outfit.totalScore}">0.88</strong>
+                </div>
+                <div class="score-bar-track">
+                    <div class="score-bar-fill overall"
+                         th:style="'width:' + (${outfit.totalScore} * 100) + '%'"></div>
+                </div>
+            </div>
+
+            <div class="score-row">
+                <div class="score-label">
+                    <span>Comfort</span>
+                    <span th:text="${outfit.comfortScore}">0.85</span>
+                </div>
+                <div class="score-bar-track">
+                    <div class="score-bar-fill"
+                         th:style="'width:' + (${outfit.comfortScore} * 100) + '%'"></div>
+                </div>
+            </div>
+
+            <div class="score-row">
+                <div class="score-label">
+                    <span>Formality</span>
+                    <span th:text="${outfit.formalityScore}">0.78</span>
+                </div>
+                <div class="score-bar-track">
+                    <div class="score-bar-fill"
+                         th:style="'width:' + (${outfit.formalityScore} * 100) + '%'"></div>
+                </div>
+            </div>
+
+            <div class="score-row">
+                <div class="score-label">
+                    <span>Color Harmony</span>
+                    <span th:text="${outfit.harmonyScore}">0.90</span>
+                </div>
+                <div class="score-bar-track">
+                    <div class="score-bar-fill"
+                         th:style="'width:' + (${outfit.harmonyScore} * 100) + '%'"></div>
+                </div>
+            </div>
+        </div>
+
+        <p class="outfit-explanation" th:text="${outfit.explanation}">
+            Outfit explanation goes here.
+        </p>
+    </div>
+</div>
+</body>
+</html>

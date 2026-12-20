@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Fitwise - Outfit Results</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/ranking.css}">
+</head>
+<body>
+    <main class="container">
+        <div class="results-header">
+            <h1>Recommended Outfits</h1>
+            <p>Top ranked matches with 0.0–1.0 suitability scores.</p>
+        </div>
+
+        <div th:replace="~{fragments/outfit-cards :: cards(${outfits})}"></div>
+        <div th:replace="~{fragments/what-if :: panel}"></div>
+    </main>
+</body>
+</html>

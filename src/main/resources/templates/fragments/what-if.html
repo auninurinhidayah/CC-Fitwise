@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="panel" class="what-if-panel">
+    <h3 style="margin-top: 0;">What-If Scenario Panel</h3>
+    <p style="margin: 0; color: #475569;">Adjust priority weights to see how rankings shift:</p>
+
+    <form th:action="@{/recommend/what-if}" method="post">
+        <div class="what-if-grid">
+            <div class="what-if-field">
+                <label for="comfortWeight">
+                    <span>Comfort</span>
+                    <span id="comfortVal" th:text="${comfortWeight}">1.0</span>
+                </label>
+                <input type="range" id="comfortWeight" name="comfortWeight"
+                       min="0.0" max="2.0" step="0.1" th:value="${comfortWeight}"
+                       oninput="document.getElementById('comfortVal').textContent = this.value">
+            </div>
+
+            <div class="what-if-field">
+                <label for="formalityWeight">
+                    <span>Formality</span>
+                    <span id="formalityVal" th:text="${formalityWeight}">1.0</span>
+                </label>
+                <input type="range" id="formalityWeight" name="formalityWeight"
+                       min="0.0" max="2.0" step="0.1" th:value="${formalityWeight}"
+                       oninput="document.getElementById('formalityVal').textContent = this.value">
+            </div>
+
+            <div class="what-if-field">
+                <label for="harmonyWeight">
+                    <span>Color Harmony</span>
+                    <span id="harmonyVal" th:text="${harmonyWeight}">1.0</span>
+                </label>
+                <input type="range" id="harmonyWeight" name="harmonyWeight"
+                       min="0.0" max="2.0" step="0.1" th:value="${harmonyWeight}"
+                       oninput="document.getElementById('harmonyVal').textContent = this.value">
+            </div>
+        </div>
+
+        <button type="submit" class="btn-rerank">Re-rank Outfits</button>
+    </form>
+</div>
+</body>
+</html>
