@@ -1,0 +1,221 @@
+.ai-prompt-box {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.ai-prompt-box:focus-within {
+  border-color: var(--batik-primary);
+  box-shadow: 0 0 0 3px rgba(31, 92, 71, 0.14);
+}
+
+.ai-prompt-box textarea,
+.ai-prompt-box input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  color: var(--text);
+  font: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+}
+
+.ai-prompt-box textarea:focus,
+.ai-prompt-box input:focus {
+  outline: none;
+}
+
+.ai-explanation-box {
+  min-width: 0;
+  padding: 1.1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--batik-primary);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 22px rgba(20, 69, 53, 0.07);
+  line-height: 1.65;
+}
+
+.ai-explanation-box > :last-child {
+  margin-bottom: 0;
+}
+
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  color: var(--batik-deep);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  background: var(--batik-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.btn-accept,
+.btn-reject,
+.btn-edit {
+  display: inline-flex;
+  min-height: 2.6rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.btn-accept {
+  color: var(--surface);
+  background: var(--batik-deep);
+  border-color: var(--batik-deep);
+}
+
+.btn-accept:hover {
+  background: var(--batik-hover);
+  border-color: var(--batik-hover);
+  box-shadow: 0 4px 12px rgba(20, 69, 53, 0.18);
+}
+
+.btn-reject {
+  color: var(--terracotta);
+  background: var(--terracotta-soft);
+  border-color: var(--terracotta);
+}
+
+.btn-reject:hover {
+  color: var(--surface);
+  background: var(--terracotta);
+}
+
+.btn-edit {
+  color: var(--batik-deep);
+  background: var(--gold-soft);
+  border-color: var(--gold);
+}
+
+.btn-edit:hover {
+  background: var(--surface-muted);
+  border-color: var(--batik-primary);
+}
+
+.btn-accept:focus-visible,
+.btn-reject:focus-visible,
+.btn-edit:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.violation-table {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  text-align: left;
+}
+
+.violation-table th,
+.violation-table td {
+  padding: 0.7rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.violation-table th {
+  color: var(--batik-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--surface-muted);
+}
+
+.violation-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.violation-table td {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.feedback-log {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feedback-log > li {
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.chatbot-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.chatbot-compare > * {
+  min-width: 0;
+}
+
+@media (min-width: 700px) {
+  .ai-prompt-box,
+  .ai-explanation-box {
+    padding: 1.35rem;
+  }
+
+  .chatbot-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .violation-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-prompt-box,
+  .btn-accept,
+  .btn-reject,
+  .btn-edit {
+    transition: none;
+  }
+}
