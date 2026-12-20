@@ -46,16 +46,4 @@
   "rainSafe" : false,
   "imageUrl" : "",
   "tags" : [ "Formal", "Business Casual" ]
-}, {
-  "id" : "ITM-6186FC",
-  "name" : "baju sekolah",
-  "category" : "Full Outfit",
-  "color" : "Multi",
-  "fabric" : "Polyester",
-  "formality" : 1.0,
-  "warmth" : 0.65,
-  "coverage" : "Modest (Full)",
-  "rainSafe" : false,
-  "imageUrl" : "https://share.google/6P73rRO3QMXRF1XJS",
-  "tags" : [ "Formal" ]
 } ]
