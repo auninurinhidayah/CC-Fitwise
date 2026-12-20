@@ -1,20 +1,22 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Fitwise - Outfit Results</title>
-    <link rel="stylesheet" th:href="@{/css/main.css}">
-    <link rel="stylesheet" th:href="@{/css/ranking.css}">
-</head>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Results', ~{::content})}">
 <body>
-    <main class="container">
-        <div class="results-header">
-            <h1>Recommended Outfits</h1>
-            <p>Top ranked matches with 0.0–1.0 suitability scores.</p>
+<div th:fragment="content">
+    <link rel="stylesheet" th:href="@{/css/ranking.css}">
+
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>Recommended Outfits</h1>
+                <p class="page-subtitle">Top ranked matches scored with our fuzzy logic engine</p>
+            </div>
+            <a th:href="@{/plan}" class="btn btn-secondary">Adjust Context</a>
         </div>
 
         <div th:replace="~{fragments/outfit-cards :: cards(${outfits})}"></div>
         <div th:replace="~{fragments/what-if :: panel}"></div>
-    </main>
+    </div>
+</div>
 </body>
 </html>

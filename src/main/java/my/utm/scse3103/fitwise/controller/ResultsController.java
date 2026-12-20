@@ -14,6 +14,7 @@ public class ResultsController {
 
     @GetMapping("/results")
     public String showResults(Model model) {
+        model.addAttribute("activePage", "results");
         model.addAttribute("outfits", getMockOutfits());
         model.addAttribute("comfortWeight", 1.0);
         model.addAttribute("formalityWeight", 1.0);
@@ -27,6 +28,7 @@ public class ResultsController {
             @RequestParam(defaultValue = "1.0") double formalityWeight,
             @RequestParam(defaultValue = "1.0") double harmonyWeight,
             Model model) {
+        model.addAttribute("activePage", "results");
         model.addAttribute("outfits", getMockOutfits());
         model.addAttribute("comfortWeight", comfortWeight);
         model.addAttribute("formalityWeight", formalityWeight);
