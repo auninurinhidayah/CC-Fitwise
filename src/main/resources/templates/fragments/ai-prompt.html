@@ -1,0 +1,20 @@
+<section class="ai-prompt-box"
+         aria-labelledby="ai-prompt-heading"
+         th:fragment="aiPrompt">
+    <h2 id="ai-prompt-heading">AI Stylist</h2>
+
+    <form th:action="@{/stylist}" method="post">
+        <label for="ai-stylist-prompt">What are you looking for?</label>
+        <textarea id="ai-stylist-prompt"
+                  name="prompt"
+                  rows="4"
+                  placeholder="Describe what you're looking for..."
+                  required></textarea>
+
+        <small>For example: warm outfit for a job interview under $80</small>
+
+        <button class="btn btn-primary" type="submit">
+            Get Recommendations
+        </button>
+    </form>
+</section>

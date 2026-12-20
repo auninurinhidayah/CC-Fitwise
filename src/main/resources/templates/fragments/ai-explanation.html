@@ -1,0 +1,37 @@
+<div class="ai-explanation-box"
+     th:fragment="aiExplanation(explanation, recId)">
+    <span class="ai-badge">AI-generated</span>
+    <p th:text="${explanation}">AI explanation</p>
+
+    <div class="ai-actions">
+        <form th:action="@{/recommend/feedback}" method="post">
+            <input type="hidden" name="recId" th:value="${recId}">
+            <input type="hidden" name="verdict" value="accept">
+            <button class="btn-accept"
+                    type="submit"
+                    th:attr="data-rec-id=${recId},data-verdict='accept'">
+                Accept
+            </button>
+        </form>
+
+        <form th:action="@{/recommend/feedback}" method="post">
+            <input type="hidden" name="recId" th:value="${recId}">
+            <input type="hidden" name="verdict" value="reject">
+            <button class="btn-reject"
+                    type="submit"
+                    th:attr="data-rec-id=${recId},data-verdict='reject'">
+                Reject
+            </button>
+        </form>
+
+        <form th:action="@{/recommend/feedback}" method="post">
+            <input type="hidden" name="recId" th:value="${recId}">
+            <input type="hidden" name="verdict" value="edit">
+            <button class="btn-edit"
+                    type="submit"
+                    th:attr="data-rec-id=${recId},data-verdict='edit'">
+                Edit
+            </button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,15 @@
+<div class="feedback-log"
+     th:fragment="feedbackRow(fb)">
+    <p>
+        <strong>Recommendation:</strong>
+        <span th:text="${fb.recId}">Recommendation ID</span>
+        <strong>Verdict:</strong>
+        <span th:text="${fb.verdict}">Verdict</span>
+        <strong>Timestamp:</strong>
+        <span th:text="${fb.timestamp}">Timestamp</span>
+    </p>
+    <p th:if="${fb.comment != null and !#strings.isEmpty(fb.comment)}"
+       th:text="${fb.comment}">
+        Feedback comment
+    </p>
+</div>
