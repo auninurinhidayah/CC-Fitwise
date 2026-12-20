@@ -1,0 +1,9 @@
+<section class="alert alert-error planner-fallback"
+         role="alert"
+         aria-labelledby="fallback-heading"
+         th:fragment="fallback"
+         th:if="${fallbackMessage != null and !#strings.isEmpty(fallbackMessage)}">
+    <h2 id="fallback-heading">No Suitable Outfit Found</h2>
+    <p th:text="${fallbackMessage}">Recommendation result</p>
+    <p>Try changing the selected occasion or weather, or add suitable items to your wardrobe.</p>
+</section>
