@@ -31,7 +31,6 @@ public class StylistController {
             RedirectAttributes redirectAttributes) {
         lastPrompt = prompt;
         redirectAttributes.addFlashAttribute("prompt", lastPrompt);
-        // TODO: Parse the prompt and generate recommendations when RequestParser and ExplanationGenerator are available.
         return "redirect:/results";
     }
 

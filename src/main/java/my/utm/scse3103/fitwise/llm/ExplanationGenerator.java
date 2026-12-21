@@ -29,7 +29,12 @@ public class ExplanationGenerator {
 
     public String generate(OutfitRecommendation recommendation, RequestParser.ParsedRequest req) {
         if (recommendation == null) {
-            return "";
+            if (req == null) {
+                return "No suitable outfit recommendation available.";
+            }
+            String occasion = req.occasion() != null ? req.occasion() : "general";
+            return "No exact outfit match was found in the wardrobe for this request, but the AI parsed your occasion as "
+            + occasion + ".";
         }
 
         String userPrompt = buildUserPrompt(recommendation, req);

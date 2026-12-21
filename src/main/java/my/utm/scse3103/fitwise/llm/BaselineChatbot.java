@@ -10,7 +10,8 @@ public class BaselineChatbot {
     private static final Logger LOGGER = LoggerFactory.getLogger(BaselineChatbot.class);
     private static final String SYSTEM_PROMPT =
             "You are a helpful assistant. Suggest an outfit.";
-    private static final String FALLBACK_RESPONSE = "Unable to generate baseline response.";
+    private static final String FALLBACK_RESPONSE =
+        "Try a simple casual outfit with comfortable basics that suits the weather.";
 
     private final LlmClient llmClient;
 
